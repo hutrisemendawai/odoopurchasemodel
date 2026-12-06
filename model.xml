@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<featureModel>
+	<properties>
+		<graphics key="autolayoutconstraints" value="false"/>
+		<graphics key="legendautolayout" value="true"/>
+		<graphics key="showconstraints" value="true"/>
+		<graphics key="showshortnames" value="false"/>
+		<graphics key="layout" value="horizontal"/>
+		<graphics key="showcollapsedconstraints" value="true"/>
+		<graphics key="legendhidden" value="false"/>
+		<graphics key="layoutalgorithm" value="1"/>
+	</properties>
+	<struct>
+		<and mandatory="true" name="Odoo19Purchase">
+			<and mandatory="true" name="RFQAndDealManagement">
+				<feature name="AskConfirmationReminder"/>
+				<feature name="PurchaseTemplates"/>
+				<or name="PurchaseAgreements">
+					<feature name="BlanketOrders"/>
+					<feature name="CallForTenders"/>
+				</or>
+			</and>
+			<and mandatory="true" name="VendorPricelistsAndUoM">
+				<feature name="VendorPricelists"/>
+				<feature name="VendorDiscounts"/>
+				<feature name="UnitsOfMeasureConversion"/>
+			</and>
+			<alt mandatory="true" name="ProductClassification">
+				<feature name="ServiceProduct"/>
+				<feature name="UntrackedGoods"/>
+				<alt name="TrackedGoods">
+					<feature name="TrackByQuantity"/>
+					<feature name="TrackByLots"/>
+					<feature name="TrackBySerialNumbers"/>
+				</alt>
+			</alt>
+			<or name="AutomatedReplenishment">
+				<feature name="StandardReorderingRules"/>
+				<feature name="TemporaryReorderingRules"/>
+				<feature name="SuggestHistoricalDemand"/>
+			</or>
+			<and name="WarehouseAndDropshipping">
+				<alt mandatory="true" name="IncomingShipmentRouting">
+					<feature name="OneStepReceipt"/>
+					<feature name="TwoStepReceipt"/>
+					<feature name="ThreeStepReceipt"/>
+				</alt>
+				<feature name="MultiStepRoutes"/>
+				<feature name="StorageLocations"/>
+				<feature name="DropshippingRoute"/>
+			</and>
+			<and mandatory="true" name="BillingAndValuation">
+				<alt mandatory="true" name="BillControlPolicy">
+					<feature name="ControlOnOrderedQty"/>
+					<feature name="ControlOnReceivedQty"/>
+				</alt>
+				<feature name="ThreeWayMatching"/>
+				<alt mandatory="true" name="ValuationMode">
+					<feature name="PeriodicValuation"/>
+					<feature name="PerpetualValuation"/>
+				</alt>
+				<alt mandatory="true" name="CostingMethod">
+					<feature name="StandardPriceCosting"/>
+					<feature name="FIFOCosting"/>
+					<feature name="AVCOCosting"/>
+				</alt>
+				<feature name="LandedCosts"/>
+				<feature name="ValuationByLotsSerial"/>
+			</and>
+			<feature mandatory="true" name="PurchaseAnalytics"/>
+			<feature name="EDIUBLImport"/>
+			<feature name="SalesIntegration"/>
+		</and>
+	</struct>
+	<constraints>
+		<rule>
+			<imp>
+				<var>BlanketOrders</var>
+				<var>VendorPricelists</var>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<var>UnitsOfMeasureConversion</var>
+				<var>WarehouseAndDropshipping</var>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<var>AutomatedReplenishment</var>
+				<var>TrackedGoods</var>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<var>AutomatedReplenishment</var>
+				<var>VendorPricelists</var>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<var>TemporaryReorderingRules</var>
+				<conj>
+					<var>TrackByQuantity</var>
+					<var>SalesIntegration</var>
+				</conj>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<var>SuggestHistoricalDemand</var>
+				<conj>
+					<var>TrackByQuantity</var>
+					<var>SalesIntegration</var>
+				</conj>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<var>TwoStepReceipt</var>
+				<var>MultiStepRoutes</var>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<var>ThreeStepReceipt</var>
+				<var>MultiStepRoutes</var>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<var>MultiStepRoutes</var>
+				<var>StorageLocations</var>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<var>DropshippingRoute</var>
+				<var>SalesIntegration</var>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<var>ServiceProduct</var>
+				<conj>
+					<not>
+						<var>WarehouseAndDropshipping</var>
+					</not>
+					<var>StandardPriceCosting</var>
+				</conj>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<var>TrackedGoods</var>
+				<var>WarehouseAndDropshipping</var>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<var>ControlOnReceivedQty</var>
+				<var>WarehouseAndDropshipping</var>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<var>ThreeWayMatching</var>
+				<var>ControlOnReceivedQty</var>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<var>PerpetualValuation</var>
+				<conj>
+					<var>ControlOnReceivedQty</var>
+					<var>TrackedGoods</var>
+				</conj>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<var>LandedCosts</var>
+				<conj>
+					<var>PerpetualValuation</var>
+					<not>
+						<var>StandardPriceCosting</var>
+					</not>
+				</conj>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<var>ValuationByLotsSerial</var>
+				<conj>
+					<disj>
+						<var>TrackByLots</var>
+						<var>TrackBySerialNumbers</var>
+					</disj>
+					<not>
+						<var>StandardPriceCosting</var>
+					</not>
+				</conj>
+			</imp>
+		</rule>
+	</constraints>
+</featureModel>
