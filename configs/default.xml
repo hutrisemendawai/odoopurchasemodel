@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<configuration>
+	<feature automatic="selected" name="Odoo19Purchase"/>
+	<feature automatic="selected" name="RFQAndDealManagement"/>
+	<feature name="AskConfirmationReminder"/>
+	<feature name="PurchaseTemplates"/>
+	<feature name="PurchaseAgreements"/>
+	<feature name="BlanketOrders"/>
+	<feature name="CallForTenders"/>
+	<feature automatic="selected" name="VendorPricelistsAndUoM"/>
+	<feature name="VendorPricelists"/>
+	<feature name="VendorDiscounts"/>
+	<feature name="UnitsOfMeasureConversion"/>
+	<feature automatic="selected" name="ProductClassification"/>
+	<feature name="ServiceProduct"/>
+	<feature name="UntrackedGoods"/>
+	<feature name="TrackedGoods"/>
+	<feature name="TrackByQuantity"/>
+	<feature name="TrackByLots"/>
+	<feature name="TrackBySerialNumbers"/>
+	<feature name="AutomatedReplenishment"/>
+	<feature name="StandardReorderingRules"/>
+	<feature name="TemporaryReorderingRules"/>
+	<feature name="SuggestHistoricalDemand"/>
+	<feature name="WarehouseAndDropshipping"/>
+	<feature name="IncomingShipmentRouting"/>
+	<feature name="OneStepReceipt"/>
+	<feature name="TwoStepReceipt"/>
+	<feature name="ThreeStepReceipt"/>
+	<feature name="MultiStepRoutes"/>
+	<feature name="StorageLocations"/>
+	<feature name="DropshippingRoute"/>
+	<feature automatic="selected" name="BillingAndValuation"/>
+	<feature automatic="selected" name="BillControlPolicy"/>
+	<feature name="ControlOnOrderedQty"/>
+	<feature name="ControlOnReceivedQty"/>
+	<feature name="ThreeWayMatching"/>
+	<feature automatic="selected" name="ValuationMode"/>
+	<feature name="PeriodicValuation"/>
+	<feature name="PerpetualValuation"/>
+	<feature automatic="selected" name="CostingMethod"/>
+	<feature name="StandardPriceCosting"/>
+	<feature name="FIFOCosting"/>
+	<feature name="AVCOCosting"/>
+	<feature name="LandedCosts"/>
+	<feature name="ValuationByLotsSerial"/>
+	<feature automatic="selected" name="PurchaseAnalytics"/>
+	<feature name="EDIUBLImport"/>
+	<feature name="SalesIntegration"/>
+</configuration>
